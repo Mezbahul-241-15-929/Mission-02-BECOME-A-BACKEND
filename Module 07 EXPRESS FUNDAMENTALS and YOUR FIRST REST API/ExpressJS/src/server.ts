@@ -7,11 +7,17 @@ import express, {
 const app: Express = express();
 
 // Middleware
-app.use(express.json());
+app.use(express.json());   //raw json
+app.use(express.text());   //raw text
+app.use(express.urlencoded({extended:true})); //x-www-form-urlencoded
 
 // Home route
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server Running!");
+});
+
+app.post("/", (req: Request, res: Response) => {
+  console.log(req.body);
 });
 
 // Users API
