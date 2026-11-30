@@ -48,7 +48,7 @@ app.get("/", (req: Request, res: Response) => {
   //   });
 });
 
-// user POST METHOD:
+// users POST METHOD:
 app.post("/api/v1/users", async (req: Request, res: Response) => {
   //   console.log(req.body);
   try {
@@ -65,15 +65,50 @@ app.post("/api/v1/users", async (req: Request, res: Response) => {
       data: result.rows[0],
     });
   } catch (error: any) {
-
-    res.status(201).json({
+    res.status(500).json({
       success: false,
       message: error?.message,
       error: error,
     });
+  }
+});
 
+// users GET ALL METHOD:
+app.get("/api/v1/users", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(`SELECT * FROM users`);
 
+    res.status(200).json({
+      success: true,
+      message: "user receive successfully",
+      data: result.rows,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+});
 
+// single user GET METHOD:
+app.get("/api/v1/users/:id", async (req: Request, res: Response) => {
+  try {
+    const id =req.params.id;
+    const result = await pool.query(`SELECT * FROM users WHERE id=$1`,[id]);
+
+    res.status(200).json({
+      success: true,
+      message: "single user receive successfully",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
   }
 });
 
