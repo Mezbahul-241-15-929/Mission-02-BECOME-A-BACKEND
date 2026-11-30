@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 
 import { Pool } from "pg";
+import config from "./config/index.ts";
 
 const app: Express = express();
 
@@ -11,7 +12,7 @@ app.use(express.urlencoded({ extended: true })); //x-www-form-urlencoded
 
 const pool = new Pool({
   connectionString:
-    "postgresql://neondb_owner:npg_NnRgIr51mclJ@ep-purple-hill-bis3uxgu.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require",
+    config.connection_string,
 });
 // console.log(pool);
 
@@ -215,6 +216,6 @@ app.get("/api/users", (req: Request, res: Response) => {
 // Server
 const PORT = 5000;
 
-app.listen(PORT, () => {
+app.listen(config.port, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
