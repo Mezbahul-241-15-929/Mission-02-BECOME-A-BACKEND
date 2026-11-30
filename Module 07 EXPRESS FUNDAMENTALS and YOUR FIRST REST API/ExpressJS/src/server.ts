@@ -1,6 +1,6 @@
 import express, { type Express, type Request, type Response } from "express";
 
-import {Pool} from "pg"
+import { Pool } from "pg";
 
 const app: Express = express();
 
@@ -9,19 +9,20 @@ app.use(express.json()); //raw json
 app.use(express.text()); //raw text
 app.use(express.urlencoded({ extended: true })); //x-www-form-urlencoded
 
-const pool=new Pool({
-    connectionString :"postgresql://neondb_owner:npg_NnRgIr51mclJ@ep-purple-hill-bis3uxgu.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require"
-})
+const pool = new Pool({
+  connectionString:
+    "postgresql://neondb_owner:npg_NnRgIr51mclJ@ep-purple-hill-bis3uxgu.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require",
+});
 // console.log(pool);
 
-const initDB= async ()=>{
-    try {
-        await pool.query(`
-            CREATE TABLE users(
+const initDB = async () => {
+  try {
+    await pool.query(`
+            CREATE TABLE IF NOT EXISTS users(
             id SERIAL PRIMARY KEY,
             name  VARCHAR(255),
             age INT,
-            email VARCHAR(255) NOT NULL,
+            email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
             is_Active BOOLEAN,
 
@@ -30,22 +31,50 @@ const initDB= async ()=>{
             
             );
             `);
-            console.log("Database connected");
-    } catch (error) {
-        console.log(error);
-    }
-}
+    console.log("Database connected");
+  } catch (error) {
+    console.log(error);
+  }
+};
 
 initDB();
 
-
 // Home route
 app.get("/", (req: Request, res: Response) => {
-    res.send("Express + TypeScript Server Running!");
-//     res.status(200).json({
-//     success: true,
-//     message: "This is test api"
-//   });
+  res.send("Express + TypeScript Server Running!");
+  //     res.status(200).json({
+  //     success: true,
+  //     message: "This is test api"
+  //   });
+});
+
+// user POST METHOD:
+app.post("/api/v1/users", async (req: Request, res: Response) => {
+  //   console.log(req.body);
+  try {
+    const { name, email, password, age } = req.body;
+    // console.log(password);
+    const result = await pool.query(
+      `INSERT INTO users(name,email,password,age) VALUES ($1,$2,$3,$4) RETURNING *`,
+      [name, email, password, age],
+    );
+
+    res.status(201).json({
+      success: true,
+      message: "user created",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+
+    res.status(201).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+
+
+
+  }
 });
 
 app.post("/", (req: Request, res: Response) => {
@@ -56,7 +85,7 @@ app.post("/", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: "This is test api",
-    data: {name,age},
+    data: { name, age },
   });
 });
 
