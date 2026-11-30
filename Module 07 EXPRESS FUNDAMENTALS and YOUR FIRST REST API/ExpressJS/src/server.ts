@@ -214,8 +214,7 @@ app.get("/api/users", (req: Request, res: Response) => {
 });
 
 // Server
-const PORT = 5000;
 
 app.listen(config.port, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${config.port}`);
 });
