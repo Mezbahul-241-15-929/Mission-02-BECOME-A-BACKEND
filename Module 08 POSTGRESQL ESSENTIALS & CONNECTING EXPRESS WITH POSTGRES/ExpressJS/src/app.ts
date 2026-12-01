@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 
 import { pool } from "./db/index.ts";
+import { userRoute } from "./modules/users/user.route.ts";
 
 const app: Express = express();
 
@@ -20,31 +21,14 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 // users POST METHOD:
-app.post("/api/v1/users", async (req: Request, res: Response) => {
-  //   console.log(req.body);
-  try {
-    const { name, email, password, age } = req.body;
-    // console.log(password);
-    const result = await pool.query(
-      `INSERT INTO users(name,email,password,age) VALUES ($1,$2,$3,$4) RETURNING *`,
-      [name, email, password, age],
-    );
+app.use("/api/v1/users",userRoute);
 
-    res.status(201).json({
-      success: true,
-      message: "user created",
-      data: result.rows[0],
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error?.message,
-      error: error,
-    });
-  }
-});
+
+
 
 // users GET ALL METHOD:
+// app.use("/api/v1/users",userRoute);
+
 app.get("/api/v1/users", async (req: Request, res: Response) => {
   try {
     const result = await pool.query(`SELECT * FROM users`);
@@ -62,6 +46,7 @@ app.get("/api/v1/users", async (req: Request, res: Response) => {
     });
   }
 });
+
 
 // single user GET METHOD:
 app.get("/api/v1/users/:id", async (req: Request, res: Response) => {
@@ -131,12 +116,12 @@ app.put("/api/v1/users/:id", async (req: Request, res: Response) => {
 // single user DELETE METHOD:
 app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
   try {
-    const { id } = req.params.id;
+    const id = req.params.id;
 
     const result = await pool.query(`DELETE FROM users WHERE id=$1`, [id]);
     // console.log(result);
     if (result.rowCount === 0) {
-      res.status(404).json({
+      return res.status(404).json({
         success: false,
         message: "user not found",
       });
