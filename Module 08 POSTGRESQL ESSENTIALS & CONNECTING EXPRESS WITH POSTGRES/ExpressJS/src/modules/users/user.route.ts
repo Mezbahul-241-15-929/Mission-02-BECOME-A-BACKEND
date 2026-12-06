@@ -5,4 +5,17 @@ const router =Router();
 // /api/v1/user : POST METHOD
 router.post("/",userController.createUser)
 
+// /api/v1/users : GET ALL METHOD:
+router.get("/", userController.getAllUsers);
+
+// single user GET METHOD:
+router.get("/:id", userController.getSingleUser);
+
+// single user PUT METHOD(update):
+router.put("/:id", userController.updateUser);
+
+// single user DELETE METHOD:
+router.delete("/api/v1/users/:id", userController.deleteUser);
+
+
 export const userRoute= router
