@@ -3,6 +3,7 @@ import express, { type Express, type Request, type Response } from "express";
 import { pool } from "./db/index.ts";
 import { userRoute } from "./modules/users/user.route.ts";
 import { profileRoute } from "./modules/profile/profile.route.ts";
+import { authRoute } from "./modules/auth/auth.route.ts";
 
 const app: Express = express();
 
@@ -27,6 +28,9 @@ app.use("/api/v1/users",userRoute);
 // Profile route
 app.use("/api/v1/profiles", profileRoute);
 
-// Server
+// auth route
+app.use("/api/v1/auth", authRoute);
 
+
+// Server
 export default app
