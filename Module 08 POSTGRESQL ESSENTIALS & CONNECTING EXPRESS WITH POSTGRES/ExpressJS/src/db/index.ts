@@ -2,8 +2,7 @@ import { Pool } from "pg";
 import config from "../config/index.ts";
 
 export const pool = new Pool({
-  connectionString:
-    config.connection_string,
+  connectionString: config.connection_string,
 });
 // console.log(pool);
 
@@ -23,6 +22,20 @@ export const initDB = async () => {
             
             );
             `);
+
+    await pool.query(`
+            CREATE TABLE IF NOT EXISTS profile(
+            id SERIAL PRIMARY KEY,
+            user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            bio TEXT,
+            address TEXT,
+            phone VARCHAR(20),
+            gender VARCHAR(10),
+            created_at TIMESTAMP DEFAULT NOW(),
+            update_at TIMESTAMP DEFAULT NOW()
+    );
+            `);
+
     console.log("Database connected");
   } catch (error) {
     console.log(error);
