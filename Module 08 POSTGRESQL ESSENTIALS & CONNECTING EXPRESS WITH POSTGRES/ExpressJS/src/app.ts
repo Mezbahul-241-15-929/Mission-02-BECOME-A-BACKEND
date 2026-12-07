@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response } from "express";
 
 import { pool } from "./db/index.ts";
 import { userRoute } from "./modules/users/user.route.ts";
+import { profileRoute } from "./modules/profile/profile.route.ts";
 
 const app: Express = express();
 
@@ -20,21 +21,11 @@ app.get("/", (req: Request, res: Response) => {
   //   });
 });
 
-// users POST METHOD:
+// User route
 app.use("/api/v1/users",userRoute);
 
-// users GET ALL METHOD:
-app.use("/api/v1/users",userRoute);
-
-// single user GET METHOD:
-app.get("/api/v1/users/:id",userRoute); 
-
-// single user PUT METHOD(update):
-app.put("/api/v1/users/:id", userRoute)
-
-// single user DELETE METHOD:
-app.delete("/api/v1/users/:id",userRoute)
-
+// Profile route
+app.use("/api/v1/profiles", profileRoute);
 
 // Server
 
