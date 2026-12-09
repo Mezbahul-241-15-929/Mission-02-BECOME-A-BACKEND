@@ -1,3 +1,65 @@
 Method: GET | URL: / | Time: 2026-12-09T01:05:58.540Z
 Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:06:04.216Z
 Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:06:04.798Z
+Method: GET | URL: / | Time: 2026-12-09T01:13:59.466Z
+Method: GET | URL: / | Time: 2026-12-09T01:14:05.014Z
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:14:40.302Z
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:14:47.652Z
+
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:15:19.541Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:24:33.712Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:24:47.760Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:27:31.143Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:28:15.479Z
+
+Method: POST | URL: /api/v1/auth/login | Time: 2026-12-09T01:30:40.504Z
+
+Method: POST | URL: /api/v1/auth/login | Time: 2026-12-09T01:31:50.426Z
+
+Method: POST | URL: /api/v1/auth/login | Time: 2026-12-09T01:32:03.934Z
+
+Method: POST | URL: /api/v1/users | Time: 2026-12-09T01:34:10.100Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:34:19.680Z
+
+Method: POST | URL: /api/v1/auth/login | Time: 2026-12-09T01:34:44.632Z
+
+Method: POST | URL: /api/v1/auth/login | Time: 2026-12-09T01:36:05.342Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:37:13.227Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:38:02.489Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:39:16.521Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:39:27.836Z
+
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:39:48.517Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:40:06.871Z
+
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:40:09.727Z
+
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:40:10.784Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:40:15.339Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:40:15.649Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:40:20.990Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:40:25.390Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:45:03.110Z
+
+Method: GET | URL: / | Time: 2026-12-09T01:46:14.066Z
+
+Method: GET | URL: /api/v1/users/1 | Time: 2026-12-09T01:46:20.465Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:46:21.092Z
+
+Method: GET | URL: /api/v1/users | Time: 2026-12-09T01:46:21.666Z

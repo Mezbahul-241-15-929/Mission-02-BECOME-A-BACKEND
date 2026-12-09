@@ -4,25 +4,18 @@ import { pool } from "./db/index.ts";
 import { userRoute } from "./modules/users/user.route.ts";
 import { profileRoute } from "./modules/profile/profile.route.ts";
 import { authRoute } from "./modules/auth/auth.route.ts";
-import fs from "fs";
+import logger from "./middleware/logger.ts";
 
 const app: Express = express();
 
 
-app.use((req: Request, res: Response, next: NextFunction) => {
-  // console.log('Time:', Date.now(), 'Method:', req.method, 'URL:', req.url);
-  
-  const log=`Method: ${req.method} | URL: ${req.url} | Time: ${new Date().toISOString()}\n`;
-  fs.appendFile("Logger.txt",log,(err)=>{
-    console.log(err);
-  })
-  next();
-});
 
 // Middleware
 app.use(express.json()); //raw json
 app.use(express.text()); //raw text
 app.use(express.urlencoded({ extended: true })); //x-www-form-urlencoded
+
+app.use(logger); // Logger middleware
 
 
 // Home route

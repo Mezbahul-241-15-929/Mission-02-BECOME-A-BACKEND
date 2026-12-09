@@ -1,12 +1,14 @@
 import { Router } from "express";
 import { userController } from "./user.controller.ts";
+import auth from "../../middleware/auth.ts";
 const router =Router();
+
 
 // /api/v1/user : POST METHOD
 router.post("/",userController.createUser)
 
 // /api/v1/users : GET ALL METHOD:
-router.get("/", userController.getAllUsers);
+router.get("/",auth, userController.getAllUsers);
 
 // single user GET METHOD:
 router.get("/:id", userController.getSingleUser);
