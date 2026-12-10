@@ -34,12 +34,18 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
     });
   }
 
-  if (user.rows[0].is_active === false) {
+  if (!user.rows[0].is_active) {
     return res.status(401).json({
       success: false,
       message: "Unauthorized access! User is inactive",
     });
   }
+
+  // express typescript namespace
+  req.user= decode;
+  // console.log(req);
+  console.log(req.user);
+
 
   next();
 };
