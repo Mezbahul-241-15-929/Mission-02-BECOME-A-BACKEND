@@ -2,54 +2,68 @@ import type { NextFunction, Request, Response } from "express";
 import config from "../config/index.ts";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { pool } from "../db/index.ts";
+import type { Role } from "../types/index.ts";
 
-const auth = (...roles:any)=>{
+const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
-    console.log(roles);
-  const token = req.headers.authorization;
+    // console.log(roles); // ["admin", "agent"]
+    try {
+          const token = req.headers.authorization;
 
-  // console.log('Auth middleware executed');
-  // console.log(req.headers.authorization);
-  
-  // 1. check if the token exits in the request header
-  // 2. verify token
-  // 3. check f the user exist
-  // 4.Is the the user status active or not
+    // console.log('Auth middleware executed');
+    // console.log(req.headers.authorization);
 
-  if (!token) {
-    return res.status(401).json({
-      success: false,
-      message: "Unauthorized access! Token is missing",
-    });
-  }
+    // 1. check if the token exits in the request header
+    // 2. verify token
+    // 3. check f the user exist
+    // 4.Is the the user status active or not
 
-  const decode = jwt.verify(token as string, config.jwt_secret) as JwtPayload;
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized access! Token is missing",
+      });
+    }
 
-  const user = await pool.query(`SELECT * FROM users WHERE email=$1`, [
-    decode.email,
-  ]);
+    const decode = jwt.verify(token as string, config.jwt_secret) as JwtPayload;
 
-  if (user.rowCount === 0) {
-    return res.status(401).json({
-      success: false,
-      message: "Unauthorized access! User not found",
-    });
-  }
+    const user = await pool.query(`SELECT * FROM users WHERE email=$1`, [
+      decode.email,
+    ]);
 
-  if (!user.rows[0].is_active) {
-    return res.status(401).json({
-      success: false,
-      message: "Unauthorized access! User is inactive",
-    });
-  }
+    if (user.rowCount === 0) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized access! User not found",
+      });
+    }
 
-  // express typescript namespace
-  req.user= decode;
-  // console.log(req);
-  console.log(req.user);
+    if (!user.rows[0].is_active) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized access! User is inactive",
+      });
+    }
 
-  next();
+    // roles = ["admin", "agent", "user"]
+    //user.role = "admin"
+    if (roles.length && !roles.includes(user.rows[0].role)) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized access! You don't have permission to access this route",
+      });
+    }
+
+    // express typescript namespace
+    req.user = decode;
+    // console.log(req);
+    // console.log(req.user);
+
+    next();
+    } catch (error) {
+      next(error);
+    }
+  };
 };
-}
 
 export default auth;
