@@ -5,10 +5,10 @@ import { userRoute } from "./modules/users/user.route.ts";
 import { profileRoute } from "./modules/profile/profile.route.ts";
 import { authRoute } from "./modules/auth/auth.route.ts";
 import logger from "./middleware/logger.ts";
+import globalErrorHandler from "./middleware/globalErrorHandler.ts";
+import cors from "cors";
 
 const app: Express = express();
-
-
 
 // Middleware
 app.use(express.json()); //raw json
@@ -16,6 +16,13 @@ app.use(express.text()); //raw text
 app.use(express.urlencoded({ extended: true })); //x-www-form-urlencoded
 
 app.use(logger); // Logger middleware
+
+// cors middleware
+const corsOptions = {
+  origin: ["http://localhost:5000"],   //origin: "*" for all origin access
+  optionalSuccessStatus: 200, 
+}
+app.use(cors(corsOptions)); // Enable CORS for all routes
 
 
 // Home route
@@ -36,6 +43,8 @@ app.use("/api/v1/profiles", profileRoute);
 // auth route
 app.use("/api/v1/auth", authRoute);
 
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
 
 // Server
 export default app
