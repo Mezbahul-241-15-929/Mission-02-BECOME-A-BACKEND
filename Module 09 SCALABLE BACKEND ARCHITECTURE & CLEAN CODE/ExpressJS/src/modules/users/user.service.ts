@@ -3,12 +3,12 @@ import type { IUser } from "./user.interface.ts";
 import { hash } from "bcrypt-ts";
 
 const createUserIntoDB = async (payLoad: IUser) => {
-  const { name, email, password, age } = payLoad;
+  const { name, email, password, age,is_Active,role } = payLoad;
 
   const hashedPassword = await hash(password, 10);
   const result = await pool.query(
-    `INSERT INTO users(name,email,password,age) VALUES ($1,$2,$3,$4) RETURNING *`,
-    [name, email, hashedPassword, age],
+    `INSERT INTO users(name,email,password,age,is_Active,role) VALUES ($1,$2,$3,$4,$5,COALESCE($6,'user')) RETURNING *`,
+    [name, email, hashedPassword, age,is_Active,role],
   );
   delete result.rows[0].password;
   return result;

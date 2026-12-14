@@ -8,7 +8,7 @@ const router =Router();
 router.post("/",userController.createUser)
 
 // /api/v1/users : GET ALL METHOD:
-router.get("/",auth, userController.getAllUsers);
+router.get("/", auth("admin","agent"), userController.getAllUsers);
 
 // single user GET METHOD:
 router.get("/:id", userController.getSingleUser);

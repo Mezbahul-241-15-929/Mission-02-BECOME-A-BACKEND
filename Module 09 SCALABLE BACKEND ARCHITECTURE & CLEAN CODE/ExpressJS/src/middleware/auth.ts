@@ -3,7 +3,9 @@ import config from "../config/index.ts";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { pool } from "../db/index.ts";
 
-const auth = async (req: Request, res: Response, next: NextFunction) => {
+const auth = (...roles:any)=>{
+  return async (req: Request, res: Response, next: NextFunction) => {
+    console.log(roles);
   const token = req.headers.authorization;
 
   // console.log('Auth middleware executed');
@@ -46,8 +48,8 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
   // console.log(req);
   console.log(req.user);
 
-
   next();
 };
+}
 
 export default auth;
