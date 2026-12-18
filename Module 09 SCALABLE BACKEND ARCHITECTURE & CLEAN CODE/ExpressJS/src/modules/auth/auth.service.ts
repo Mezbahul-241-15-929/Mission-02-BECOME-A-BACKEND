@@ -34,15 +34,20 @@ const loginUserFromDB = async (payload: {
     role: user.rows[0].role,
   };
   const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {
-    expiresIn: "1d",
+    expiresIn: "1h",
+  });
+
+  const refreshToken = jwt.sign(jwtPayload, config.refresh_secret, {
+    expiresIn: "10d",
   });
 
   const loginUser = user.rows[0];
   delete loginUser.password;
 
-  return { accessToken, user: loginUser };
+  return { accessToken, refreshToken,user: loginUser };
 };
 
 export const authService = {
   loginUserFromDB,
+
 };

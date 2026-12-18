@@ -5,6 +5,16 @@ const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.loginUserFromDB(req.body);
 
+    const { refreshToken } = result;
+    res.cookie("refreshToken", refreshToken, {
+      secure: false, // http->false, https->true | in production, set secure:true
+      httpOnly: true, // only server can access this cookie or prevent XSS attacks
+      sameSite: "lax", // prevent CSRF attacks | "name", "lax", "strict"
+      // maxage: 10 * 24 * 60 * 60 * 1000, // 10 days in milliseconds
+      path: "/",
+      domain: "localhost", // in production, set domain to your domain name : .example.com
+    });
+
     res.status(200).json({
       success: true,
       message: "User login successfully",
