@@ -7,6 +7,7 @@ import { authRoute } from "./modules/auth/auth.route.ts";
 import logger from "./middleware/logger.ts";
 import globalErrorHandler from "./middleware/globalErrorHandler.ts";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app: Express = express();
 
@@ -14,7 +15,7 @@ const app: Express = express();
 app.use(express.json()); //raw json
 app.use(express.text()); //raw text
 app.use(express.urlencoded({ extended: true })); //x-www-form-urlencoded
-
+app.use(cookieParser()); //cookie parser middleware)
 app.use(logger); // Logger middleware
 
 // cors middleware
